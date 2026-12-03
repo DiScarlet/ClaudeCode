@@ -1,0 +1,12 @@
+{
+  "name": "north-pole-hq",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "bun server.ts",
+    "dev": "bun --watch server.ts"
+  },
+  "dependencies": {
+    "highs": "^1.16.0"
+  }
+}

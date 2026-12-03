@@ -1,0 +1,4 @@
+.env
+.creem-sandbox.json
+data/
+node_modules/

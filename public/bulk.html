@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bulk Order Intelligence · North Pole HQ</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📦</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <canvas id="snow"></canvas>
+  <header class="wrap">
+    <nav class="top">
+      <a class="logo" href="/">North Pole <span>HQ</span></a>
+      <div class="links">
+        <a href="/">🎁 Santa's Workshop</a>
+        <a class="active" href="/bulk">📦 Bulk</a>
+        <a href="/ask">✉️ Ask Santa</a>
+        <a href="/pricing">💶 Pricing</a>
+        <span class="pill plan-pill" data-pass>Free plan</span>
+        <span class="pill" data-mode>CREEM</span>
+      </div>
+    </nav>
+    <div class="candy"></div>
+    <div class="hero">
+      <h1>Hundreds of requests in.<br /><em>A handful of purchase orders out.</em></h1>
+      <p class="lead">
+        Charities, schools and companies drop in their spreadsheet. Jingle extracts every product, quantity, spec and price cap, merges similar requests,
+        catches duplicates and conflicts, sources real offers with <b>Keenable</b>, and solves a <b>mixed-integer program</b> for the cheapest purchasing plan
+        across all suppliers, counting volume discounts, shipping, minimum orders, capacity, deadlines and your budget.
+      </p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="upload">
+      <h2>📥 1. Drop in the requests</h2>
+      <p class="sub">CSV (comma, semicolon or tab) or Excel .xlsx. Headers in English or Finnish are recognized automatically.</p>
+      <div class="panel dropzone" id="drop">
+        <div class="drop-icon">📄</div>
+        <b>Drag a .csv or .xlsx file here</b>
+        <span class="sub">or</span>
+        <div class="unlock-actions">
+          <label class="btn ghost">Choose file<input type="file" id="file" accept=".csv,.xlsx,.txt" hidden /></label>
+          <button class="btn green" data-sample="csv">🎄 Try the sample (366 rows, CSV)</button>
+          <button class="btn ghost" data-sample="xlsx">📗 Sample as Excel</button>
+        </div>
+        <small>Sample files: <a href="/samples/gift-requests.csv">gift-requests.csv</a> · <a href="/samples/gift-requests.xlsx">gift-requests.xlsx</a></small>
+        <div id="upload-status"></div>
+      </div>
+    </section>
+
+    <div id="analysis" hidden>
+      <section>
+        <h2>🧠 2. What Jingle understood</h2>
+        <div class="pipeline" id="pipeline"></div>
+        <details class="panel mapping"><summary>🗂️ Column mapping and extraction examples</summary><div id="mapping"></div></details>
+      </section>
+
+      <section>
+        <h2>📊 3. Consolidated demand</h2>
+        <p class="sub" id="demand-sub"></p>
+        <div class="table-wrap"><table class="demand" id="demand"></table></div>
+      </section>
+
+      <section>
+        <h2>🚩 4. Duplicates, conflicts and rows to review</h2>
+        <div class="issues">
+          <div class="panel"><h3>🧬 Duplicates <span id="dup-count"></span></h3><div id="dups"></div></div>
+          <div class="panel"><h3>⚔️ Conflicts <span id="conf-count"></span></h3><div id="conflicts"></div></div>
+          <div class="panel"><h3>👀 Needs review <span id="rev-count"></span></h3><div id="review"></div></div>
+        </div>
+      </section>
+
+      <section id="optimize">
+        <h2>🧮 5. Optimize purchasing across suppliers</h2>
+        <p class="sub">Real prices, stock and delivery times are read live with Keenable, and shipping fees come from the shops' own delivery pages. Volume discounts, minimum orders and capacity are your supplier contracts: edit them below.</p>
+        <div id="opt-locked"></div>
+        <div class="panel opt-form" id="opt-form">
+          <div class="opt-row">
+            <label>💶 Organization budget (€)<input id="budget" type="number" min="0" step="100" /></label>
+            <label>🎯 Max different products per group<select id="maxprod"><option>1</option><option selected>2</option><option>3</option></select></label>
+            <label>🧾 Handling cost per supplier (€)<input id="handling" type="number" min="0" step="5" value="10" /></label>
+            <label>📑 Supplier terms<select id="preset"><option value="retail">Published retail terms only</option><option value="b2b" selected>Example B2B contract terms</option></select></label>
+          </div>
+          <div class="table-wrap"><table class="terms" id="terms"></table></div>
+          <small class="sub">Tiers: "units:percent", comma separated (e.g. <code>50:4, 150:7</code>). Rows marked <i>estimated</i> use an assumed parcel fee because the shop publishes none.</small>
+          <div><button class="btn" id="run">🧮 Source offers &amp; optimize</button></div>
+        </div>
+        <div class="panel" id="opt-progress" hidden>
+          <div class="progress"><div id="opt-bar"></div></div>
+          <div class="log" id="opt-log"></div>
+        </div>
+        <div id="results"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer>Bulk Order Intelligence: document ingestion, structured extraction, entity resolution, deduplication, demand aggregation, and MILP optimization (HiGHS). 🎄</footer>
+  <script type="module" src="/bulk.js"></script>
+</body>
+</html>

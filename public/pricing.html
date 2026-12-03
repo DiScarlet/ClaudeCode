@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pricing · North Pole HQ</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💶</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <canvas id="snow"></canvas>
+  <header class="wrap">
+    <nav class="top">
+      <a class="logo" href="/">North Pole <span>HQ</span></a>
+      <div class="links">
+        <a href="/">🎁 Santa's Workshop</a>
+        <a href="/bulk">📦 Bulk</a>
+        <a href="/ask">✉️ Ask Santa</a>
+        <a class="active" href="/pricing">💶 Pricing</a>
+        <span class="pill plan-pill" data-pass>Free plan</span>
+        <span class="pill" data-mode>CREEM</span>
+      </div>
+    </nav>
+    <div class="candy"></div>
+    <div class="hero">
+      <h1>Jingle pays for himself.<br /><em>Then he pays you back.</em></h1>
+      <p class="lead">
+        Every Finnish family is a little Santa: a list of wishes, many shops, and no time to compare prices.
+        Jingle does the comparing and only charges when he actually saves you money.
+      </p>
+      <div class="stats" id="stats"></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="sub-banner"></div>
+
+    <section>
+      <h2>📈 Traction, live from CREEM</h2>
+      <p class="sub">Every number below is computed from real CREEM checkouts this app verified server-side.</p>
+      <div class="traction" id="traction"></div>
+    </section>
+
+    <section>
+      <h2>🧮 Is Jingle worth it for you?</h2>
+      <p class="sub" id="calc-sub">Move the slider to your Christmas gift budget.</p>
+      <div class="panel calc">
+        <label>Gift budget: <b id="budget-out">€241</b></label>
+        <input type="range" id="budget" min="50" max="1500" step="10" value="241" />
+        <div class="calc-grid">
+          <div><span>Jingle saves you</span><b id="c-saved">-</b></div>
+          <div><span>Pay-if-you-save fee (10%)</span><b id="c-fee">-</b></div>
+          <div><span>You keep</span><b id="c-keep" class="saved-big">-</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>💶 Plans</h2>
+      <p class="sub">Pay only for what saves you money. All payments run through CREEM as Merchant of Record (VAT handled in 190+ countries).</p>
+      <div class="plans four">
+        <div class="plan">
+          <div class="plan-emoji">📜</div>
+          <h3>Free</h3>
+          <div class="plan-price">€0</div>
+          <p class="plan-tag">Create a wish list and preview matches</p>
+          <ul><li>Up to 12 letters per batch</li><li>Real matched products with shop photos</li><li>See how much Jingle can save you</li></ul>
+          <a class="btn ghost" href="/#letters">Write a wish list</a>
+        </div>
+        <div class="plan">
+          <div class="plan-emoji">🧝</div>
+          <h3>One-time hunt</h3>
+          <div class="plan-price">10% <small>of verified savings</small></div>
+          <p class="plan-tag">Find the best current offers</p>
+          <ul><li>Exact best price + shop link per gift</li><li>Deal confidence vs 3-month price history</li><li>Cheapest basket incl. shipping</li><li>Budget fit + Christmas delivery check</li><li>Equivalent picks for sold-out gifts</li><li>Min €1, no savings = no fee</li></ul>
+          <a class="btn ghost" href="/#shopper">Hunt a wish list</a>
+        </div>
+        <div class="plan featured">
+          <div class="ribbon">Most popular</div>
+          <div class="plan-emoji">🎟️</div>
+          <h3>Elf Pass</h3>
+          <div class="plan-price">€4.99 <small>/ month</small></div>
+          <p class="plan-tag">Unlimited hunts, price monitoring, price alerts</p>
+          <ul><li>Everything in One-time, no per-list fee</li><li>👁 Watch prices: Jingle re-reads shop pages live</li><li>Alerts on drops, target prices, stock changes</li><li>Never fall for a fake discount</li></ul>
+          <button class="btn" data-plan="elf_pass">🎟️ Get Elf Pass with CREEM</button>
+        </div>
+        <div class="plan">
+          <div class="plan-emoji">🏭</div>
+          <h3>Workshop</h3>
+          <div class="plan-price">€29 <small>/ month</small></div>
+          <p class="plan-tag">Bulk wish lists, shared budgets, batch optimization, reports</p>
+          <ul><li>Everything in Elf Pass</li><li>📦 Bulk Order Intelligence: upload CSV/Excel with hundreds of requests</li><li>Auto-extraction, grouping, duplicates and conflicts</li><li>MILP purchase optimization across suppliers (discounts, shipping, minimum orders, capacity, deadlines, budget)</li><li>Per-supplier purchase orders + CSV reports</li></ul>
+          <button class="btn ghost" data-plan="workshop">🏭 Start Workshop plan</button>
+        </div>
+      </div>
+      <div id="plan-error"></div>
+    </section>
+
+    <section>
+      <h2>🔎 Why people will pay: the market, researched by Keenable</h2>
+      <p class="sub" id="market-sub">Keenable searched the web and quoted each fact straight from the source page.</p>
+      <div class="facts" id="facts"></div>
+    </section>
+  </main>
+
+  <footer>Test mode uses CREEM test cards (4111 1111 1111 1111), so no real money moves. 🎄</footer>
+  <script type="module" src="/pricing.js"></script>
+</body>
+</html>

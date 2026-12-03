@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>North Pole HQ · Santa's Elf Shopper</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎅</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <canvas id="snow"></canvas>
+  <header class="wrap">
+    <nav class="top">
+      <a class="logo" href="/">North Pole <span>HQ</span></a>
+      <div class="links">
+        <a class="active" href="/">🎁 Santa's Workshop</a>
+        <a href="/bulk">📦 Bulk</a>
+        <a href="/ask">✉️ Ask Santa</a>
+        <a href="/pricing">💶 Pricing</a>
+        <span class="pill plan-pill" data-pass>Free plan</span>
+        <span class="pill" data-mode>CREEM</span>
+      </div>
+    </nav>
+    <div class="candy"></div>
+    <div class="hero">
+      <div class="sleigh">🦌🦌🦌🛷🎅</div>
+      <h1>2 billion kids. One night.<br /><em>Santa can't overpay for every gift.</em></h1>
+      <p class="lead">
+        Meet <b>Jingle</b>, Santa's AI elf shopper. Jingle reads the kids' letters, uses <b>Keenable</b> to search real Finnish shops
+        (Verkkokauppa.com, Prisma, Gigantti, Stockmann, Kärkkäinen), reads every product page for the live price, and picks the
+        <b>cheapest in-stock match</b>, checks it against <b>3-month price history</b> so you never fall for a fake discount,
+        and plans the <b>cheapest basket including shipping</b> that still arrives before Christmas. Paid through <b>CREEM</b>.
+      </p>
+      <div class="stats" id="stats"></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="order-banner"></div>
+
+    <section id="letters">
+      <h2>📬 The Letter Pile</h2>
+      <p class="sub">Click a letter to take it out of tonight's batch, or write your own wish list.</p>
+      <div class="grid-letters" id="letter-grid"></div>
+      <form class="compose" id="compose">
+        <input name="kid" placeholder="Kid's name" required maxlength="30" />
+        <input name="city" placeholder="City" maxlength="30" />
+        <input name="letter" placeholder="Dear Santa, I want a LEGO Ninjago set and a Moomin plush…" required maxlength="300" />
+        <button class="btn ghost" type="submit">＋ Add letter</button>
+      </form>
+      <details class="bulk">
+        <summary>📋 Bulk paste letters (charities, schools, companies)</summary>
+        <p class="sub" id="bulk-note"></p>
+        <textarea id="bulk" placeholder="One letter per line:&#10;Aino, Tampere: a Moomin plush and a LEGO City police station&#10;Eero, Oulu: a snow sled and a board game"></textarea>
+        <button class="btn ghost" id="bulk-add" type="button">＋ Add all</button> <small id="bulk-status"></small>
+      </details>
+    </section>
+
+    <section id="shopper">
+      <h2>🧝 Unleash the Elf Shopper</h2>
+      <p class="sub">Jingle price-hunts every wish across real Finnish shops and shows how much cheaper the pick is than the median offer.</p>
+      <button class="btn green" id="go">🧝 Price-hunt all letters</button>
+      <div class="elf-stage" id="stage" hidden>
+        <div class="panel">
+          <div><span class="elf-face">🧝</span> <b>Jingle's shopping log</b></div>
+          <div class="progress"><div id="bar"></div></div>
+          <div class="log" id="log"></div>
+        </div>
+        <div class="panel">
+          <b>🛷 Sleigh cart: cheapest real offers</b>
+          <div id="cart"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="planner" hidden>
+      <h2>🧮 Cheapest basket, shipping included</h2>
+      <p class="sub">The cheapest item per gift can mean five parcels and five delivery fees. Jingle tries every shop combination with each shop's real parcel fee and free-delivery threshold, respects your budget, and drops gifts that can't arrive in time.</p>
+      <form class="plan-form panel" id="plan-form">
+        <label>💶 Budget (€, optional)<input id="budget" type="number" min="0" step="10" placeholder="e.g. 500" /></label>
+        <label>🎄 Must arrive by<input id="deadline" type="date" value="2026-12-23" /></label>
+        <button class="btn green" type="submit">🧮 Plan cheapest basket</button>
+        <button class="btn ghost" id="report" type="button" hidden>⬇ CSV report</button>
+      </form>
+      <div id="basket"></div>
+    </section>
+
+    <section id="watch">
+      <h2>👁 Price watch</h2>
+      <p class="sub">Jingle re-reads each watched product page live through Keenable and alerts you on drops, target prices and stock changes. <span id="watch-run"></span></p>
+      <button class="btn ghost" id="watch-check" type="button">🔄 Check prices now</button>
+      <div id="watchlist"></div>
+    </section>
+
+    <section id="finland">
+      <h2>🏬 The Real Toy Shelf</h2>
+      <p class="sub" id="fi-sub">Real products and photos from Finnish web shops, read by Keenable.</p>
+      <div class="filters fi-filters">
+        <input id="fi-q" placeholder="Search real products: LEGO, Brio, Pokemon…" />
+        <select id="fi-cat"><option value="">All categories</option></select>
+        <button class="btn ghost" id="fi-scrape" type="button">🔄 Re-scrape with Keenable</button>
+      </div>
+      <div class="chips" id="fi-shops"></div>
+      <div id="fi-status"></div>
+      <div class="products" id="fi-products"></div>
+    </section>
+  </main>
+
+  <footer>
+    Built at the Arctic Express Hackathon with <b>CREEM</b> (payments, MoR, subscriptions) and <b>Keenable</b> (web search &amp; structured page reading).
+    Prices and photos belong to the linked Finnish shops. 🎄
+  </footer>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ask Santa · North Pole HQ</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✉️</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <canvas id="snow"></canvas>
+  <header class="wrap">
+    <nav class="top">
+      <a class="logo" href="/">North Pole <span>HQ</span></a>
+      <div class="links">
+        <a href="/">🎁 Santa's Workshop</a>
+        <a href="/bulk">📦 Bulk</a>
+        <a class="active" href="/ask">✉️ Ask Santa</a>
+        <a href="/pricing">💶 Pricing</a>
+        <span class="pill plan-pill" data-pass>Free plan</span>
+        <span class="pill" data-mode>CREEM</span>
+      </div>
+    </nav>
+    <div class="candy"></div>
+    <div class="hero">
+      <h1>Got a question for<br /><em>the North Pole?</em></h1>
+      <p class="lead">
+        Chip in €2 or €5 to Santa's present fund through <b>CREEM</b>, and get a personal reply.
+        Santa and his elves research every answer on the real web with <b>Keenable</b>, so the facts are true even when the jokes are terrible.
+      </p>
+      <div class="stats" id="stats"></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="result" hidden></section>
+
+    <section id="write">
+      <h2>✍️ Write your letter</h2>
+      <p class="sub">Who should answer?</p>
+      <div class="personas">
+        <button class="persona on" data-p="elf" type="button">
+          <span class="face">🧝</span>
+          <div><h3>Jingle the Elf</h3><p>Cheeky, fast, knows all the workshop gossip.</p></div>
+          <span class="amt">€2</span>
+        </button>
+        <button class="persona" data-p="santa" type="button">
+          <span class="face">🎅</span>
+          <div><h3>Santa himself</h3><p>Jolly and wise. Replies personally from the big chair.</p></div>
+          <span class="amt">€5</span>
+        </button>
+      </div>
+      <form class="ask-form" id="ask">
+        <input name="name" placeholder="Your name (optional)" maxlength="40" />
+        <textarea name="question" placeholder="How do the reindeer fly? Do you ever get tired of cookies?" required maxlength="400"></textarea>
+        <div class="chips" id="ideas"></div>
+        <div><button class="btn" type="submit" id="send">✉️ Donate €2 &amp; send to Jingle</button></div>
+        <div id="ask-error"></div>
+      </form>
+    </section>
+
+    <section>
+      <h2>📜 The Wall of Replies</h2>
+      <p class="sub">Recent letters answered by the North Pole.</p>
+      <div class="wall" id="wall"></div>
+    </section>
+  </main>
+
+  <footer>Every donation goes into Santa's sleigh budget. Test mode uses CREEM test cards, so no real money moves. 🎄</footer>
+  <script type="module" src="/ask.js"></script>
+</body>
+</html>
